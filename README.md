@@ -69,8 +69,7 @@ TVI enforces a strict three-layer architectural separation:
 ```text
 ┌─────────────────────────────────────────────────────────────┐
 │                       AI & INTERFACE                        │
-│   • "Vedanam" Nuxt 4 Web Experience (Three.js, GSAP, CSS)   │
-│   • Dual-Mode Knowledge Graph Analyst (llm.py)              │
+│   • Dual-Mode Knowledge Graph Analyst (src/tvi/llm.py)      │
 │   • Deterministic Rules Mode (Default, Zero Hallucination)  │
 │   • Optional Local Ollama LLM Mode                          │
 └──────────────────────────────┬──────────────────────────────┘
@@ -114,7 +113,7 @@ All 12 notebooks follow an 8-part consulting research framework (Business Proble
 
 | # | Notebook | Focus & Core Methodology |
 | :-: | :--- | :--- |
-| **01** | [`01_generate_enterprise_data.ipynb`](notebooks/01_generate_enterprise_data.ipynb) | Deterministic synthetic enterprise generation embedding all 25 business scenarios across 3 tiers (Basic A–H, Intermediate I–Q, Advanced R–Y) at real-world enterprise scale (4,952 GL cost records, 2,400 multi-channel telemetry streams, 2,400 cloud billing line items), Level 4 parametric statistical distributions (Log-Normal, Gamma, Beta, Dirichlet, Truncated Normal), Level 6 Gaussian copula correlation modeling, and referential validation. |
+| **01** | [`01_generate_enterprise_data.ipynb`](notebooks/data_generation/01_generate_enterprise_data.ipynb) | Deterministic synthetic enterprise generation embedding all 25 business scenarios across 3 tiers (Basic A–H, Intermediate I–Q, Advanced R–Y) at real-world enterprise scale (4,952 GL cost records, 2,400 multi-channel telemetry streams, 2,400 cloud billing line items), Level 4 parametric statistical distributions (Log-Normal, Gamma, Beta, Dirichlet, Truncated Normal), Level 6 Gaussian copula correlation modeling, and referential validation. |
 | **02** | [`02_tbm_itfm_data_model.ipynb`](notebooks/02_tbm_itfm_data_model.ipynb) | Ingesting master data and financial ledgers into an in-process DuckDB columnar warehouse; Parquet export pipelines, zero-copy Arrow queries, streaming ingestion, and migrations. |
 | **03** | [`03_build_knowledge_graph.ipynb`](notebooks/03_build_knowledge_graph.ipynb) | NetworkX property graph construction; typed node and edge distribution validation; Neo4j Cypher DDL export, spectral graph embeddings, temporal dynamics, and Cytoscape.js. |
 | **04** | [`04_application_cost_intelligence.ipynb`](notebooks/04_application_cost_intelligence.ipynb) | Fully-burdened application TCO, 2-stage Activity-Based Costing (ABC), price escalation sensitivity, FinOps unit economics benchmarks, and TCO forecasts. |
@@ -138,7 +137,7 @@ For non-technical, business-oriented leaders (CFOs, CIOs, Business Unit Presiden
 
 | Notebook | Focus & Core Theme | Executive Article 1 (Strategy & Foundations) | Executive Article 2 (Operational Deep-Dives) |
 | :---: | :--- | :--- | :--- |
-| **01** | Enterprise Data & Scenarios | [**01a:** Digital Twins for IT Leadership](blog/business/01a_digital_twins_for_it_leadership.md) | [**01b:** 8 Hidden IT Spend Pathologies](blog/business/01b_the_eight_pathologies_of_enterprise_tech_spend.md) |
+| **01** | Enterprise Data & Scenarios | [**01a:** Digital Twins for IT Leadership](blog/business/01a_digital_twins_for_it_leadership.md) | [**01b:** 25 Enterprise Spend Scenarios & Pathologies](blog/business/01b_the_eight_pathologies_of_enterprise_tech_spend.md) |
 | **02** | TBM / ITFM Data Warehouse | [**02a:** TBM Taxonomy Explained](blog/business/02a_from_gl_invoices_to_business_capabilities.md) | [**02b:** Speed-of-Thought Auditing](blog/business/02b_zero_reconciliation_financial_truth.md) |
 | **03** | Knowledge Graph Construction | [**03a:** Graphs vs Spreadsheets](blog/business/03a_why_spreadsheets_fail_and_graphs_win.md) | [**03b:** Vendor Lineage to Revenue](blog/business/03b_the_enterprise_nervous_system_lineage.md) |
 | **04** | Application TCO & Unit Economics | [**04a:** Fully-Burdened App TCO](blog/business/04a_demystifying_fully_burdened_application_tco.md) | [**04b:** Workhorses vs Zombies](blog/business/04b_unit_economics_workhorses_vs_zombie_systems.md) |
@@ -182,7 +181,7 @@ For software engineers, data architects, and quantitative analysts, [`blog/techn
 ### 📱 Social Media & LinkedIn Distribution Campaign (`blog/linkedin/`)
 To maximize global industry reach and executive awareness, [`blog/linkedin/`](blog/linkedin/README.md) houses an exhaustive **66-post LinkedIn campaign hub** mapped 1:1 to every business article and technical guide. Each post includes formatted copy-paste ready copy, 2 alternative A/B tested hook variations (contrarian vs data-driven), a 5-slide PDF carousel brief for design teams, and a raw text quick-copy block. The campaign is structured into:
 - **Executive Leadership Posts ([`blog/linkedin/business/`](blog/linkedin/business/))**: 24 posts targeted at CFOs, CIOs, and BU Presidents released Tuesdays and Thursdays.
-- **Developer & Architect Posts ([`blog/linkedin/technical/`](blog/linkedin/technical/))**: 42 deep engineering posts released Mondays, Wednesdays, and Fridays covering algorithms, DuckDB vectorization, copulas, and Graph RAG.
+- **Developer & Architect Posts ([`blog/linkedin/technical/`](blog/linkedin/technical/))**: 42 deep engineering posts released Mondays, Wednesdays, and Fridays covering algorithmic systems thinking, DuckDB vectorization, copulas, graph traversals, and Graph RAG (structured with zero code snippets, zero code lines, and zero file names).
 - **Master Campaign Playbook ([`blog/linkedin/README.md`](blog/linkedin/README.md))**: Complete 14-week content calendar, persona segmentation matrix, and LinkedIn algorithm engagement strategies.
 
 ---
@@ -254,7 +253,6 @@ The enterprise landscape deterministically embeds **25 distinct analytical scena
 
 ### Prerequisites
 - Python 3.11, 3.12, or 3.13
-- Node.js >= 22.0 and npm >= 10.0 (for the Nuxt 4 web experience)
 - [uv](https://docs.astral.sh/uv/) (recommended) or standard `python -m venv`
 
 ### Step 1: Create Virtual Environment with Python 3.13
@@ -275,175 +273,7 @@ python -m ipykernel install --sys-prefix --name technology-value-intelligence
 
 ---
 
-## 8. "Vedanam" — Nuxt 4 Architectural Glassmorphism Web Application
-
-The web application **Vedanam** is built on **Nuxt 4**, **Three.js**, **GSAP**, and **pure Vanilla CSS**, faithfully replicating the clean architectural design system of [ledup.pt](https://ledup.pt/) with exact floating glassmorphism elements, high-contrast black and white foundations, and refined pastel accents.
-
-### Visual Architecture & Design System
-1. **Light Architectural Canvas & Color Foundations:**
-   - **Canvas Foundation:** Light architectural studio canvas (`#f5f5f7`, `#fafafc`) paired with crisp optical white cards (`#ffffff`) and deep obsidian/charcoal architectural containers (`#14151a`, `#17181d`, `#1e1f26`).
-   - **Black & White Dominance:** Primary layout and typographic contrast anchored in deep carbon black (`#121316`) and pure white (`#ffffff`).
-   - **Sophisticated Pastel Accent Palette:**
-     - Pastel Mint (`#a7f3d0`) — Optimized TCO, healthy investments, and verified telemetry.
-     - Pastel Lavender (`#c4b5fd`) — Knowledge graph topology, cognitive insight, and active category highlights.
-     - Pastel Peach (`#fed7aa`) — Volume metrics, infrastructure node counts, and catalog badges.
-     - Pastel Sky (`#7dd3fc`) — Analytical OLAP engine, DuckDB queries, and operational runbook links.
-     - Pastel Rose (`#fecdd3`) — Critical risk tiers, rationalization alerts, and single points of failure.
-     - Pastel Lemon (`#fef08a`) — Stage-gate reconciliations and data validation milestones.
-   - **100% Full-Bleed Viewport Utilization:** Sections and containers expand across the entire 100% width of the display with fluid responsive padding (`clamp(1.5rem, 3.5vw, 4.5rem)`), removing artificial max-width constraints on ultrawide and desktop screens.
-   - **Precise Typographic Scale (Calibrated to ledup.pt Production CSS):**
-     - **Architectural Medium Weight (`font-weight: 500`):** Replaced heavy, cramped bold weights (`700` / `800`) with refined medium display weights (`500`) across all main titles, matching ledup.pt's signature open, airy elegance.
-     - **Hero Display Headline:** `font-size: clamp(2rem, 4vw, 4.75rem); font-weight: 500; line-height: 1.2; max-width: 24ch;`
-     - **Section Titles:** `font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 500; line-height: 1.2; max-width: 22ch–24ch;`
-     - **Section Tags / Badges:** `font-size: 0.875rem; font-weight: 500; line-height: 1.6; text-transform: uppercase;`
-     - **Secondary Descriptions & Prose:** `font-size: 0.875rem (14px); font-weight: 400; line-height: 1.6; max-width: 58ch–80ch;`
-     - **Interactive Buttons & Nav Links:** `font-size: 0.875rem (14px); font-weight: 400/500; line-height: 1.125rem;`
-     - **Card / Tooltip Titles:** `font-size: 1.125rem (18px); font-weight: 600; line-height: 1.25;`
-     - **Statement & Footer Headlines:** `font-size: clamp(2.25rem, 4.5vw, 4.25rem); font-weight: 500; line-height: 1.2; max-width: 22ch;`
-
-2. **Exact Glassmorphism Navbar (`Navigation.vue`):**
-   - **Floating Frosted Capsule (`.frosted-glass-pill`):** Floating centered translucent menu capsule with `background: rgba(255, 255, 255, 0.78)`, `backdrop-filter: blur(24px) saturate(160%)`, `border: 1px solid rgba(255, 255, 255, 0.85)`, and soft diffuse elevation shadow.
-   - **Navigation Hierarchy:** `Applications & Topology ⌵` (with glassmorphic dropdown previewing core applications, TCO, and capability counts), `Technical Specs`, `About Us`, and `Documentation`.
-   - **Control Cluster:** Dark pill action button `Runbook ↗`, circular glass search button (`🔍`) triggering instant fuzzy query modal, and circular glass harmonic synthesizer toggle (`⚡`).
-
-3. **Full-Bleed Architectural Hero with 3D Topology Constellation (`HeroSection.vue`):**
-   - **Architectural Technology Visual Layers:** Dual high-resolution architectural technology gallery layers with smooth crossfade and interactive cursor parallax (`hero_slide_01.jpg` featuring holographic enterprise data cubes and luminous pastel ribbons, and `hero_slide_02.jpg` featuring a floating 3D network topology sculpture).
-   - **3D Spatial Topology Overlay (Three.js):** Transparent WebGL canvas rendering 26 floating enterprise application & infrastructure nodes with soft pastel halos (Mint `#a7f3d0`, Lavender `#c4b5fd`, Sky `#7dd3fc`, Peach `#fed7aa`), connected by flowing Catmull-Rom spline arcs with continuous traveling telemetry data pulses.
-   - **Floating Glassmorphic Telemetry Chips:** Ambient badges (`102 Enterprise Nodes Active`, `DuckDB OLAP // Analytical Truth`, `Value Realization // 94.2%`) with live status indicators and subtle vertical floating inertia.
-   - **Pinned Bottom-Left Typography:** Bold sentence-case headline (`"Intelligence that illuminates technology value."`), contextual subtitle, and interactive slide indicators (`01` / `02` with active underline bar).
-
-4. **"Highlights" 7-Card Architectural Bento Grid (`BentoGridSection.vue`):**
-   - Centered section header: `Highlights` / `"The right intelligence at the right moment."`
-   - **Card 1 (Top Left):** Wide modern office interior card with text overlay `"Technical Specs"` and circular frosted arrow button `↗`.
-   - **Card 2 (Top Center):** Pure white card with 3D isometric multi-tier ATHENA analytics core vector.
-   - **Card 3 (Top Right-Center):** Warm pastel peach glass stat card featuring `"102 Production enterprise nodes"`.
-   - **Card 4 (Top Right):** Dark boardroom card with text overlay `"Governance Portal"` and circular frosted arrow button `↗`.
-   - **Card 5 (Bottom Left):** Pure white card with ONYX columnar vectorized execution matrix (DuckDB OLAP).
-   - **Card 6 (Bottom Center):** Wide gradient banner card `"CATALOG 2026"` with circular frosted arrow button `↗`.
-   - **Card 7 (Bottom Right):** Pure white card with ORBIS semantic topology constellation (NetworkX) and pastel pill tags (`Optimized TCO`, `Zero Hallucination`).
-
-5. **"Projects" Hotspot Showcase & About Section (`HotspotShowcase.vue`):**
-   - **Interactive Radar Hotspots:** Pulsing circular white pins placed on authentic enterprise architectural environments:
-     - *Room 1 (Executive Decision Center & Infrastructure Topology):* Rendered over high-resolution curved-display command center (`hotspot_room_01.jpg`), mapping Core ERP Platform [SAP/HANA], Customer Digital Gateway, DuckDB OLAP Analytical Truth Core, and Legacy Billing Engine.
-     - *Room 2 (Cloud & Hybrid Infrastructure Constellation):* Global API Gateway & Service Mesh, Analytical Parquet Data Lake, and Identity & Governance IAM Core.
-   - **Rotating Drag Badge:** SVG circular rotating text badge (`"• DRAG TO EXPLORE MORE VALUE INITIATIVES"`) with directional arrow.
-   - **"About Us" Section:** Centered `"Commitment to Excellence"` commitment card with centered pill button `Learn More ↗`.
-
-6. **Giant Dark Rounded Tabbed Accordion (`AccordionSection.vue`):**
-   - Massive dark container (`background: #1e1f26`, `border-radius: 40px`) with `"For those who demand more from technology value governance"`.
-   - Top-right side-by-side rounded architectural render cards with soft dynamic lighting.
-   - **5 Stacked Horizontal Tabs:** `01. INNOVATION`, `02. QUALITY`, `03. EFFICIENCY`, `04. EXPERTISE`, `05. SUSTAINABILITY`. Interactive tab selection updates metrics, descriptions, and active card visual states.
-
-7. **Giant Rounded Top Container Footer (`FooterSection.vue`):**
-   - Massive dark container with `border-radius: 40px 40px 0 0` and bold headline `"The confidence that illuminates your technology initiatives."`.
-   - 4-column structured directory: *Resources*, *Information* (linking to `/docs`, `/terms`, `/privacy`), *Categories*, and *Contact*.
-   - Bottom legal notice with active links to **Terms & Conditions** (`/terms`) and **Privacy Policy** (`/privacy`).
-
-8. **Comprehensive Technical Documentation (`/docs`):**
-   - Structured in clean light architectural bento cards with chapter navigation tabs answering:
-     - **Why This App (Why):** Epistemology of Vedanā, the collapse of spreadsheet fiction, and the 8 enterprise spend pathologies.
-     - **How to Use (How):** Step-by-step operator guide for hotspots, bento analytics, and strategic pillar inspection.
-     - **What Is Inside (What):** 3-layer architecture (Presentation, TVI Analytics, DuckDB OLAP + NetworkX Knowledge Graph) and the complete 12-notebook research curriculum.
-
-9. **Canonical Reference Application Architecture (`/reference-application`):**
-   - **Archetype Benchmark Switcher:** Live reactive comparison across 3 canonical enterprise archetypes:
-     - *Exemplar Archetype (`APP-001` Core Banking Ledger):* Tier 1 Mission Critical, \$1.48M TCO, \$0.00 avoidable cost, 18 dependencies, \$4.85M blast radius, 94/100 health.
-     - *Cloud-Native FinOps Archetype (`APP-012` Omnichannel API Mesh):* Elastic microservices, \$910k TCO, \$240k avoidable cost, 24 dependencies, high event velocity.
-     - *Rationalization Decommission Archetype (`APP-007` Legacy CRM Zombie):* \$425k TCO, \$385k avoidable cost, \$47.2k/user unit cost pathology, single-point-of-failure cleanup.
-   - **Interactive 3D Subgraph Visualizer (Three.js WebGL):** Local knowledge graph rendering core application node, radial capability hubs, downstream infrastructure databases, and upstream consumer APIs with traveling telemetry pulses and interactive orbit controls.
-   - **Full-Stack Burdened Cost Decomposition:** Stacked progress bar and resource-level specs for Cloud Compute, Software Licensing, DevOps Engineering Labor, and Shared IT Overhead.
-   - **Proportional Business Capability Attribution:** Proportional allocation of burdened TCO across supported business capabilities.
-   - **Interactive What-If Scenario Simulator:** Real-time sliders for Transaction Volume Multiplier (0.5x–2.0x), Cloud Rightsizing Factor (0%–40%), and License Contract Renegotiation (-20% to +30%) computing dynamic projected TCO and net avoidable savings.
-   - **Enterprise Scenario Intelligence Matrix (Scenarios A through Y):**
-     - Full interactive checking suite for all **25 controlled business scenarios** defined in `config/scenarios.yaml` and verified in `tests/test_scenarios.py`:
-       - *Basic Tier (Scenarios A–H):* Scale Anchor, Underutilized Legacy, Capability Duplication, SPOF Blast Radius, High TVR Realization, CRM Overrun, Elastic Surge, Unbacked Cost Anomaly.
-       - *Intermediate Tier (Scenarios I–Q):* Vendor Concentration, SaaS Shelfware, Stranded Costs, Tech Debt Drag, ABC Cross-Subsidization, Contract Renewal Shock, Deprecated Tech EoL, Multi-Cloud Arbitrage, SLA Rebate Clawback.
-       - *Advanced Tier (Scenarios R–Y):* Transitive Cascading Outage ($42M/hr), GreenOps Carbon Inefficiency, Serverless Concurrency Throttling, Contractual Exit Penalty Domino, Econometric DiD J-Curve Lag, Zero-Trust Zone Violation, Pareto MCDA Rationalization Frontier, Strategic Capital Rebalancing.
-     - **Mathematical Verification Proofs:** Direct inspection of automated test assertions matching DuckDB aggregations and NetworkX topology assertions (`100% Empirically Verified`).
-     - **Live Scenario Simulation Injection:** One-click `Apply to Reference App Simulator ⚡` action that instantly injects scenario parameters (volume elasticity, rightsizing factors, license escalations) into the Reference Application's live reactive simulator and 3D knowledge graph with audio feedback.
-   - **Specification Export:** Actionable JSON export for enterprise architectural reviews.
-
-10. **Story-Driven Scroll Entry & Exit Animation Engine (GSAP & ScrollTrigger):**
-    - Seamless, bidirectional lifecycle animations implemented across **all pages** (`index.vue`, `docs.vue`, `reference-application.vue`, `terms.vue`, `privacy.vue`), choreographed to unveil elements according to their narrative story as the user scrolls through each section:
-      - **Home Page (`app/pages/index.vue`):**
-        - *Hero View (`HeroSection.vue`):* Arrival choreography unveiling the 3D topology constellation, text with optical blur-to-clear transition (`filter: blur(6px)` to `0px`), and spring-eased floating telemetry chips. Scrubbed scroll exit gracefully translates pinned typography upwards (`y: -80px`), disperses badges, and recedes the 3D constellation into depth (`z: -2.2`).
-        - *Highlights Bento Grid (`BentoGridSection.vue`):* Progressive two-phase entrance unveiling header, Row 1 (Reference Architecture, ATHENA vector core pop, 102 Nodes stat scale, Governance Portal) and Row 2 (ONYX columnar execution bars, CATALOG 2026 banner expansion, ORBIS graph topology nodes). Bidirectionally reverses exit when scrolled out of view.
-        - *Projects Hotspots & About (`HotspotShowcase.vue`):* Left meta narrative, rotating drag stamp badge (`• DRAG TO EXPLORE MORE VALUE INITIATIVES`), room card slide-in, and sequential sonar radar pins (`scale: 0 -> 1`, stagger `0.1s`). Followed by the smooth floating lift of the "Commitment to Excellence" card.
-        - *Strategic Pillars Accordion (`AccordionSection.vue`):* High-impact lift and scale expansion of the giant dark container (`#1e1f26`), entrance of the dual architectural render cards, and a cascading staircase reveal of the 5 stacked foundation tabs (`01. INNOVATION` through `05. SUSTAINABILITY`).
-        - *Culminating Footer (`FooterSection.vue`):* Monumental upward glide of the giant rounded dark footer card (`y: 70px -> 0`), headline reveal, 4-column directory cascade, and copyright strip fade.
-      - **System Documentation Page (`app/pages/docs.vue`):**
-        - *Docs Hero Header:* Breadcrumb back pill slide (`x: -25px -> 0`), optical headline unblurring (`filter: blur(5px) -> blur(0px)`), subtitle glide, and chapter tab capsule spring pop (`back.out(1.4)`). Scrubbed upward drift on scroll down into chapters.
-        - *Chapter Sections & Tabs:* Dynamic entrance on scroll and tab switch, elevating chapter cards (`y: 35px -> 0, scale: 0.98 -> 1`).
-        - *Chapter 1 (Why This App):* Thesis callout card lift and 8-card enterprise spend pathology grid cascade (`stagger: 0.06s`).
-        - *Chapter 2 (How to Use):* 4 sequential guide steps slide in from the bottom-left (`stagger: 0.1s`).
-        - *Chapter 3 (What Is Inside):* Architecture 3-layer flow boxes cascade and 12-notebook research curriculum table reveal.
-      - **Reference Application Architecture Page (`app/pages/reference-application.vue`):**
-        - *Ref Hero Header:* Eyebrow chips slide in (`x: -20px -> 0`), title unblurs, and 3 canonical archetype selector cards cascade in with spring ease (`stagger: 0.1s, back.out(1.4)`).
-        - *Application Overview & Unit Economics:* Glass overview card lifts and scales (`scale: 0.98 -> 1`), followed by the 4 unit-economic metric cards cascading in with upward pop (`stagger: 0.1s`).
-        - *3D Subgraph & Cost Stack Split:* Dual slide-in with 3D WebGL knowledge graph card entering from the left (`x: -45px -> 0`) and DuckDB cost card entering from the right (`x: 45px -> 0`), accompanied by horizontal expansion of the segmented cost bar (`scaleX: 0 -> 1`) and row cascades.
-        - *Capability Attribution & Governance Scorecard:* Capability progress bars fill dynamically from 0% to target width, and governance audit cells pop in (`stagger: 0.06s`).
-        - *What-If Scenario Simulator:* Interactive sandbox card expands into view (`y: 50px -> 0, scale: 0.98 -> 1`), slider column slides in from left, and real-time results box slides in from right.
-        - *25 Enterprise Scenarios Grid:* Header and tier filter bar unveil, followed by all 25 scenario cards (Scenarios A through Y) cascading into view with rapid fluid stagger (`stagger: 0.035s`).
-        - *Archetype Switch Pulse:* Switching between canonical archetypes triggers a soft fluid refresh pulse across the overview card and unit economic metrics.
-      - **Engineering & Performance:** Built with `gsap.context()` for deterministic garbage collection and zero memory leaks upon route navigation, hardware-accelerated with `will-change: transform, opacity`, and calibrated with `ScrollTrigger.refresh()`.
-
-11. **Immersive 3D Technical Specifications Experience (`/technical-specs`):**
-    - **3 Mountain Expedition 3D Mocks on Pristine White Canvas (`#f8fafc` / `#ffffff`):** Designed around the unifying metaphor of **discovering an ice-capped mountain range**, where each stage of the TVI pipeline is a milestone along the climb from Valley Basecamp (1,400m) to Apex Summit (8,848m).
-    - **Dual Field Notebooks Architecture at Every Milestone:** At each milestone along the climb, users can open two interactive notebooks:
-      - **Business Field Guide (`ExpeditionNotebookModal.vue`):** Strategic value, executive ROI, cost avoidance scenarios, TBM ATUM 4.0 standards, target KPI trajectories, and CFO/CIO takeaways.
-      - **Technical Field Manual (`ExpeditionNotebookModal.vue`):** First-principles KaTeX mathematical formulation (`MathFormula.vue`), execution latency SLAs, memory budgets, input/output contracts, and Python code lineage with copy buttons.
-    - **The 3 Distinct Mountain Ascent Mocks:**
-      - **Mock 01: The Summit Ridge Ascent (`MockMountainAscent.vue` / `/technical-specs/mock-ascent` or `?mock=ascent`):** First-person scrolly-climb up a crystalline 3D mountain slope with snow flurry particles. Features a live vertical Altimeter & Barometric HUD (1,400m to 8,848m, hPa, temperature, O₂ levels), expedition waypoint cairns, and 3D field books resting on the snow ledge of each camp.
-      - **Mock 02: Topographic Relief Desk (`MockTopographicRelief.vue` / `/technical-specs/mock-relief` or `?mock=relief`):** High-altitude expedition cartography studio featuring a physical 3D stepped contour relief table on a surveyor's drafting desk. Users drag an elevation slice plane slider across the 14-tier massif to illuminate contour isolines, inspect surveyor beacon pins, and examine the dual open notebooks resting on the drafting desk blotter.
-      - **Mock 03: Dual Codex Observatory (`MockDualBookObservatory.vue` / `/technical-specs/mock-observatory` or `?mock=observatory`):** Panoramic glass summit overlook perched above distant snowy mountain peaks. Centerpiece features two massive 3D books resting side-by-side on a crystalline ice lectern with animated 3D page-turn transitions synced to milestone progression, and an interactive side-by-side open dual-journal spread.
-    - **Floating Alpine Studio Switcher Dock (`MockSwitcherBar.vue`):** Minimalist frosted glass capsule on light alpine canvas allowing instant 1-click toggling between Mock 01 (Ascent), Mock 02 (Relief Desk), and Mock 03 (Observatory) with Web Audio API harmonic chimes, plus an interactive "Compare 3 Mocks" evaluation drawer.
-    - **KaTeX & Semantic Math Typography Engine (`MathFormula.vue`):** Real-time client-side KaTeX rendering paired with an offline-first semantic HTML/MathML typography fallback, dual-mode display toggle (Formatted View vs Raw LaTeX Source), and one-click clipboard copying with interactive audio chime feedback.
-    - **Global Architectural Blueprint:** 4-tier matrix detailing DuckDB columnar OLAP (Analytical Truth), NetworkX semantic graph (Relationship Intelligence), Dual-Mode AI Analyst (Autonomous Decision Layer), and Vedanam Nuxt 4 (Sensory Twin).
-    - **Hardware & Benchmark Guarantees:** 100% offline, local-first 16 GB RAM laptop budget, fixed Seed 42 determinism, 0.00% General Ledger drift, and 83/83 passing Pytest test suites.
-    - **6 Dedicated Forensic Sub-Pages (`app/pages/technical-specs/*.vue`):**
-      - `data-pipeline.vue`: Procedural generation, non-Gaussian Beta/Weibull/Log-Normal distributions, Sklar's multivariate Copula math, DuckDB vectorized OLAP, and Zero-Reconciliation mass-balance proofs.
-      - `graph-topology.vue`: NetworkX typed property graph schema, Brandes betweenness centrality, DAG cycle validation (Tarjan SCC & Kahn), transitive closure reachability, and interactive Single Point of Failure (SPOF) cascade outage simulation.
-      - `cost-attribution.vue`: 5-layer Activity-Based Costing stack, unit economics modeling, Lorenz curves / Gini spend concentration, and bipartite capability attribution with double-counting prevention proofs.
-      - `portfolio-rationalization.vue`: Workload telemetry profiling, 2x2 median-split quadrants (Workhorses vs Zombies), Cloud Elasticity, GreenOps Scope 2 GHG math, TOPSIS MCDA vector normalization, and Gartner TIME matrix decommissioning runbooks with exit penalty amortization.
-      - `value-variance.vue`: TVR post-delivery benefit realization tracking, Difference-in-Differences (DiD) causal econometrics, 3-factor algebraic Price-Volume-Mix (PVM) variance decomposition, and automated SLA breach penalty claims.
-      - `ai-governance.vue`: Dual-Mode AI architecture (deterministic zero-hallucination rules vs local Ollama SLM), Graph RAG topological grounding, AST query security firewalls, Unified Technology Value Chain dossier compilation, and 4-tier automated integrity validation.
-
-12. **Enterprise Terms of Service & Operational Governance (`/terms`):**
-    - **8-Article Institutional Governance Framework:** Establishes legal boundaries, avoidance modeling, and mass-balance mandates for deploying enterprise teams.
-    - **The Avoidable Cost Doctrine:** Formalizes Guardrail 01 specifying that rationalization recommendations (MCDA, TIME matrix, decommissioning roadmaps) model *avoidable cost scenarios*, not guaranteed bank balances, strictly factoring in vendor contract termination penalties, minimum spend commitments, and retained shared platform overhead.
-    - **Associative Causality in Value Realization (TVR):** Formalizes Guardrail 02 requiring that benefit realizations and KPI linkages document *statistical and temporal associations*, prohibiting ungrounded single-factor causal claims in complex corporate ecosystems.
-    - **Mass-Balance Conservation Mandate:** Enforces strict General Ledger mass-balance conservation ($\Delta = \$0.00$) across cost pools, IT towers, and applications, with fixed Seed 42 determinism.
-    - **Dual-Mode AI & Human Oversight:** Requires human-in-the-loop executive sign-off for critical system decommissioning and specifies AST-sanitized read-only parameterized query guardrails.
-    - **Interactive Governance Workspace:** Category filter pills (`All Articles`, `Scope & IP`, `Analytical Guardrails`, `Deterministic Truth`, `Liability & Custody`), real-time search query filtering, and one-click permalink copying with Web Audio harmonic chime feedback.
-
-13. **Privacy Policy & Telemetry Sovereignty (`/privacy`):**
-    - **"Your Enterprise Data Never Leaves Your Device" Core Manifesto:** Formal architectural guarantee of 100% local-first, zero-exfiltration processing. Zero tracking beacons, zero third-party advertising cookies, zero external analytics scripts (no Google Analytics, Segment, Datadog RUM, or Mixpanel).
-    - **Telemetry Ingestion & Non-PII Demarcation Matrix:** Comprehensive classification table contrasting permissible systemic enterprise telemetry (application IDs, GL cost records, vCPU/RAM metrics) with strictly prohibited Personally Identifiable Information (employee identities, personal communications, customer financial credentials).
-    - **Local AI & Loopback Insulation:** Codifies that natural language queries operate either through deterministic offline rule-matching or via local Ollama models routed exclusively to `http://localhost:11434` over the loopback interface (`127.0.0.1`), ensuring financial ledgers and dependency graphs are never leaked to external cloud LLM APIs.
-    - **Sensory Hardware API Permissions:** Transparent disclosures for procedural Web Audio API synthesis (432Hz sine waves on CPU without microphone access) and client-side GPU WebGL rendering without canvas fingerprinting.
-    - **Instant Sovereign Data Destruction:** Documented verification of zero cloud remanence, enabling instantaneous and total data destruction via standard local filesystem commands (`rm -rf database/ data/`).
-    - **Regulatory Compliance:** Built from day one to natively satisfy GDPR Article 25 (Privacy by Design & Default), CCPA/CPRA, and enterprise security audit frameworks.
-
-### Running Vedanam Locally
-From the project root:
-```bash
-# Run development server
-npm run dev
-# OR from inside the vedanam directory:
-cd vedanam && npm run dev
-```
-Open your browser at `http://localhost:3000`.
-
-To create an optimized production build:
-```bash
-cd vedanam
-npm run build
-npm run preview
-```
-
----
-
-## 9. Running Verification & Tests
+## 8. Running Verification & Tests
 
 ### Automated Validation Suite
 Execute the four-tier verification check:
@@ -471,9 +301,19 @@ To rerun and re-record outputs for all 12 notebooks in-process:
 python scripts/execute_all_notebooks.py
 ```
 
+### Rebuilding Publication Assets (Blogs & LinkedIn Campaign)
+To regenerate and verify the 42 technical guides, 24 business articles, and 66 LinkedIn posts from source builders:
+```bash
+# Rebuild all 42 technical engineering guides
+python scripts/build_all_technical_blogs.py
+
+# Rebuild all 66 LinkedIn campaign posts (24 Business, 42 Technical)
+python scripts/generate_linkedin_campaign.py
+```
+
 ---
 
-## 10. Optional Local LLM Integration (Ollama)
+## 9. Optional Local LLM Integration (Ollama)
 
 By default, TVI operates in **deterministic rules mode** (`MODE = "rules"`), which requires zero external services or internet connectivity.
 
@@ -494,7 +334,7 @@ If Ollama is not active, the system automatically and safely falls back to deter
 
 ---
 
-## 11. Hardware & Memory Footprint
+## 10. Hardware & Memory Footprint
 
 - **Target System:** Tested on standard 16 GB RAM machines.
 - **Storage:** Embedded DuckDB database file is < 10 MB.
@@ -503,17 +343,8 @@ If Ollama is not active, the system automatically and safely falls back to deter
 
 ---
 
-## 12. Analytical Guardrails & Limitations
+## 11. Analytical Guardrails & Limitations
 
 1. **Analytical Scenarios vs Guaranteed Savings:** We explicitly state that an application's current spend represents an *avoidable cost scenario* rather than a guaranteed cash saving (accounting for contractual termination penalties and retained fixed infrastructure).
 2. **Association vs Causality:** Project outcomes are documented as *associated with* KPI movements, preventing false claims of direct single-factor causation.
 3. **Synthetic Enterprise Model:** All corporate entities, vendors, and application names are synthetic and designed for educational and analytical benchmarking.
-
----
-
-## 13. Production Roadmap (Future Evolution)
-
-- **Phase 2:** Connect enterprise Lakehouses (Databricks, Snowflake) via read-only connectors.
-- **Phase 3:** Migrate graph backend from NetworkX to **Neo4j** for real-time traversal across millions of CMDB configuration items.
-- **Phase 4:** Ingest vendor contract PDFs and architecture RFCs using local RAG embeddings.
-- **Phase 5:** Autonomous multi-agent FinOps workflows for real-time anomaly remediation.

@@ -51,15 +51,6 @@ blog/
 # Automation and maintenance scripts
 scripts/
 
-# Node & Nuxt 4 web app
-node_modules/
-.nuxt/
-.output/
-vedanam/node_modules/
-vedanam/.nuxt/
-vedanam/.output/
-vedanam/.npm/
-vedanam/.nuxtrc
 
 # Database files
 database/

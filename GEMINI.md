@@ -100,7 +100,9 @@ Before finishing any task or marking work complete, you must explicitly verify:
 │   ├── value_realization.py    # TVR investment benefit realization
 │   └── variance.py             # MoM variance decomposition
 ├── notebooks/                  # 12-notebook progressive curriculum
-│   ├── 01_generate_enterprise_data.ipynb
+│   ├── data_generation/        # Enterprise synthetic data generation & scenarios
+│   │   ├── README.md
+│   │   └── 01_generate_enterprise_data.ipynb
 │   ├── 02_tbm_itfm_data_model.ipynb
 │   ├── 03_build_knowledge_graph.ipynb
 │   ├── 04_application_cost_intelligence.ipynb
